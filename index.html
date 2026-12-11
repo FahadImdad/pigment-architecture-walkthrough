@@ -16,6 +16,12 @@ main:fullscreen{background:#fff;overflow:auto;max-width:none}main:fullscreen svg
 #shape-flow{display:block;overflow-wrap:anywhere}
 #pixel-demo{width:100%;display:block;border:1px solid #dce5ed;border-radius:8px;margin:12px 0}
 #pixel-demo[hidden]{display:none}
+#operation-gif{display:block;width:100%;height:auto;border-radius:8px;margin:10px 0 0;background:white}
+#operation-gif[hidden]{display:none}
+.loop-gallery{margin:0 0 16px;border:1px solid #dce5ed;border-radius:10px;padding:12px 16px;background:#f8fbfd}
+.loop-gallery summary{cursor:pointer;font-weight:650}
+.loop-gallery figure{margin:0;max-width:560px}
+.loop-gallery .demo-tabs button{font-size:14px;padding:6px 9px}
 .demo-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
 .demo-tabs button{font-size:12px;padding:4px 6px}
 .readout details{font-size:13px;margin-top:8px}
@@ -23,11 +29,14 @@ main:fullscreen{background:#fff;overflow:auto;max-width:none}main:fullscreen svg
 </style>
 <main><header><small>DERM_485503 / Captured forward passes</small><h1>Inside four segmentation networks</h1><p>Follow the same dermoscopy photograph through each architecture to its predicted mask.</p></header>
 <nav id="models" aria-label="Model"></nav>
+<details class="loop-gallery" open><summary>Operation GIFs · select a loop</summary>
+<div class="demo-tabs" id="demo-tabs" aria-label="Real pixel demonstrations"></div>
+<figure><img id="operation-gif" src="loops/padding.gif" alt="Loop showing padding on the dermoscopy image"></figure>
+<canvas id="pixel-demo" hidden width="640" height="420" role="img" aria-label="Animation of the selected operation using source image pixels"></canvas>
+</details>
 <div class="walkthrough">
 <svg id="scene" role="img" aria-label="Architecture with stacked real feature channels and directed connections"></svg>
 <section class="readout"><h2 id="operation"></h2><p id="description"></p>
-<div class="demo-tabs" id="demo-tabs" aria-label="Real pixel demonstrations"></div>
-<canvas id="pixel-demo" width="640" height="420" role="img" aria-label="Animation of the selected operation using source image pixels"></canvas>
 <small id="shape-flow"></small><small id="channels"></small>
 <details><summary>Operation details</summary><p id="settings"></p></details></section>
 </div>
@@ -170,7 +179,20 @@ function featureLoop(phase){
 function setDemo(mode){
   demoMode=mode;
   demoStart=performance.now();
-  demo.hidden=!mode;
+  const gif=$('operation-gif');
+  const currentTitle=data[model][index].title;
+  const slug=captureNames[Object.keys(data).indexOf(model)];
+  const base={Padding:'padding',Normalize:'normalize'};
+  const stage=mode==='Attention'&&currentTitle.startsWith('MiT stage')||mode==='Stride'&&currentTitle.startsWith('Patch embed')?currentTitle.at(-1):'1';
+  const suffix=mode==='Attention'||mode==='Stride'&&slug==='segformer'?'-'+stage:'';
+  const url=mode?'loops/'+(base[mode]||slug+'-'+mode.toLowerCase()+suffix)+'.gif':'';
+  gif.hidden=!url;
+  demo.hidden=true;
+  if(url){
+    gif.onerror=()=>{gif.hidden=true;demo.hidden=false;};
+    gif.alt=mode+' loop using the selected model and real sample';
+    if(gif.getAttribute('src')!==url)gif.src=url;
+  }
   for(const button of $('demo-tabs').children)
     button.setAttribute('aria-pressed',String(button.textContent===mode));
 }
@@ -192,7 +214,7 @@ function outline(x,y,w,h,color='#008baf'){
 }
 function animateDemo(now){
   requestAnimationFrame(animateDemo);
-  if(!demoMode)return;
+  if(!demoMode||demo.hidden)return;
   const phase=matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : (now-demoStart)/1000;
   ctx.fillStyle='#fff';
   ctx.fillRect(0,0,640,420);
@@ -372,7 +394,7 @@ function draw() {
     active.title==='ResNet stage 1'?'Pooling':active.title.startsWith('MiT stage')?'Attention':
     /ASPP|Dilation|Image pooling|1 × 1 convolution/.test(active.title)&&activeDemos.ASPP?'ASPP':
     activeDemos.Skip?.node===active?'Skip':activeDemos.Upsample?.node===active?'Upsample':'';
-  setDemo(mode);
+  setDemo(mode||($('operation-gif').hidden?'Padding':demoMode&&(['Padding','Normalize','Stride'].includes(demoMode)||activeDemos[demoMode])?demoMode:'Padding'));
   $('settings').textContent=active.settings;
   const inputs = active.parents.map(i=>nodes[i].shape.join(' × ')).join(' + ');
   $('shape-flow').textContent=[inputs,active.shape.join(' × ')].filter(Boolean).join(' → ');
