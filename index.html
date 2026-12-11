@@ -358,8 +358,8 @@ function draw() {
   const select = title=>nodes.find(n=>n.title===title);
   const inputsFor = node=>node.parents.map(i=>nodes[i]);
   activeDemos={};
-  addDemo('Stride',active.title==='Conv stem'||active.title.startsWith('Patch embed')?active:select('Conv stem')||select('Patch embed 1'));
   const addDemo=(name,node)=>{if(node)activeDemos[name]={node,parents:inputsFor(node)};};
+  addDemo('Stride',active.title==='Conv stem'||active.title.startsWith('Patch embed')?active:select('Conv stem')||select('Patch embed 1'));
   addDemo('Pooling',select('ResNet stage 1'));
   addDemo('Skip',active.parents.length>1&&/Join |concat|Context \+ detail/.test(active.title)&&active.title!=='ASPP concat'?active:select('Upsample + concat')||select('Join 0,0')||select('Context + detail'));
   addDemo('ASPP',select('ASPP concat'));
