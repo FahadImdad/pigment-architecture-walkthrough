@@ -477,6 +477,14 @@ $('play').onclick=()=>{
 $('step').oninput=e=>{stop();step(+e.target.value);};
 $('prev').onclick=()=>{stop();step(index-1);};
 $('next').onclick=()=>{stop();step(index+1);};
+document.addEventListener('keydown', event=>{
+  if(event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if(event.target instanceof Element && (event.target.isContentEditable || event.target.closest('input,select,textarea'))) return;
+  if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+  event.preventDefault();
+  stop();
+  step(index+(event.key==='ArrowRight'?1:-1));
+});
 $('focus').onclick=()=>{camera=!camera;$('focus').setAttribute('aria-pressed',String(camera));draw();};
 $('explode').onchange=draw;
 $('fullscreen').onclick=async()=>{
