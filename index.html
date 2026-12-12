@@ -36,6 +36,27 @@ nav,.controls{margin:10px 0}
 .loop-gallery img{height:clamp(150px,23vh,320px);object-fit:contain;object-position:left center}
 .controls input[type=checkbox]{min-width:0}
 @media(max-width:850px){.walkthrough,.step-media{grid-template-columns:1fr}}
+@media(min-width:851px) and (min-height:560px){
+  main{height:100dvh;padding:12px 20px;display:grid;grid-template-rows:auto auto auto minmax(160px,1.3fr) auto minmax(160px,1fr);gap:8px}
+  header{padding-bottom:6px}
+  header h1{font-size:clamp(23px,2.4vw,36px);line-height:1.1;margin:2px 0}
+  header p,#model-takeaway,nav,.controls{margin:0}
+  nav button,.controls button{padding:5px 9px}
+  .walkthrough,.step-media,.step-media>div{min-height:0}
+  .walkthrough svg,main:fullscreen .walkthrough svg{height:100%;min-height:0}
+  .readout{overflow:auto}
+  .step-media>div{height:100%;display:flex;flex-direction:column}
+  #tensor-detail{flex:1;min-height:0}
+  .tensor{display:flex;flex-direction:column;min-height:0;padding:7px}
+  .tensor img{height:0;min-height:0;flex:1;object-fit:contain}
+  .tensor figcaption,.tensor small{font-size:12px}
+  .step-media>div>p{font-size:12px;margin:2px 0}
+  .loop-gallery{height:100%;overflow:auto;padding:7px 10px}
+  .loop-gallery[open]{display:flex;flex-direction:column}
+  .loop-gallery .demo-tabs{margin-top:5px;flex-shrink:0}
+  .loop-gallery figure{flex:1;min-height:0}
+  .loop-gallery img{height:100%;margin:0;object-position:center}
+}
 </style>
 <main><header><small>DERM_485503 / Captured forward passes</small><h1>Inside four segmentation networks</h1><p>Follow the same dermoscopy photograph through each architecture to its predicted mask.</p></header>
 <nav id="models" aria-label="Model"></nav>
