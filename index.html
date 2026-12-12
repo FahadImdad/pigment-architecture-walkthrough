@@ -57,8 +57,12 @@ nav,.controls{margin:10px 0}
   .loop-gallery figure{flex:1;min-height:0}
   .loop-gallery #operation-gif{height:max(65px,calc(100cqh - 70px));margin:0;object-position:center}
 }
+header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.phone-qr{flex:none;display:grid;justify-items:center;gap:2px;color:#15334d;text-decoration:none;font-size:11px;font-weight:650}
+.phone-qr img{display:block;width:94px;height:94px;image-rendering:pixelated}
+@media(max-width:480px){.phone-qr img{width:72px;height:72px}}
 </style>
-<main><header><small>DERM_485503 / Captured forward passes</small><h1>Inside four segmentation networks</h1><p>Follow the same dermoscopy photograph through each architecture to its predicted mask.</p></header>
+<main><header><div><small>DERM_485503 / Captured forward passes</small><h1>Inside four segmentation networks</h1><p>Follow the same dermoscopy photograph through each architecture to its predicted mask.</p></div><a class="phone-qr" href="https://fahadimdad.github.io/pigment-architecture-walkthrough/"><img src="walkthrough-qr.png" width="94" height="94" alt="QR code for this walkthrough"><span>Scan to try on phone</span></a></header>
 <nav id="models" aria-label="Model"></nav>
 <p id="model-takeaway"></p>
 <div class="walkthrough">
