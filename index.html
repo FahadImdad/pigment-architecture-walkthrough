@@ -37,9 +37,9 @@ nav,.controls{margin:10px 0}
 .controls input[type=checkbox]{min-width:0}
 @media(max-width:850px){.walkthrough,.step-media{grid-template-columns:1fr}}
 @media(min-width:851px) and (min-height:560px){
-  main{height:100dvh;padding:12px 20px;display:grid;grid-template-rows:auto auto auto minmax(160px,1.3fr) auto minmax(160px,1fr);gap:8px}
+  main{height:100dvh;padding:10px 20px;display:grid;grid-template-rows:auto auto auto minmax(140px,.8fr) auto minmax(190px,1.2fr);gap:7px}
   header{padding-bottom:6px}
-  header h1{font-size:clamp(23px,2.4vw,36px);line-height:1.1;margin:2px 0}
+  header h1{font-size:clamp(23px,2vw,30px);line-height:1.1;margin:2px 0}
   header p,#model-takeaway,nav,.controls{margin:0}
   nav button,.controls button{padding:5px 9px}
   .walkthrough,.step-media,.step-media>div{min-height:0}
@@ -55,7 +55,7 @@ nav,.controls{margin:10px 0}
   .loop-gallery[open]{display:flex;flex-direction:column}
   .loop-gallery .demo-tabs{margin-top:5px;flex-shrink:0}
   .loop-gallery figure{flex:1;min-height:0}
-  .loop-gallery #operation-gif{height:max(65px,calc(100cqh - 84px));margin:0;object-position:center}
+  .loop-gallery #operation-gif{height:max(65px,calc(100cqh - 70px));margin:0;object-position:center}
 }
 </style>
 <main><header><small>DERM_485503 / Captured forward passes</small><h1>Inside four segmentation networks</h1><p>Follow the same dermoscopy photograph through each architecture to its predicted mask.</p></header>
