@@ -51,11 +51,11 @@ nav,.controls{margin:10px 0}
   .tensor img{height:0;min-height:0;flex:1;object-fit:contain}
   .tensor figcaption,.tensor small{font-size:12px}
   .step-media>div>p{font-size:12px;margin:2px 0}
-  .loop-gallery{height:100%;overflow:auto;padding:7px 10px}
+  .loop-gallery{height:100%;overflow:auto;padding:7px 10px;container-type:size}
   .loop-gallery[open]{display:flex;flex-direction:column}
   .loop-gallery .demo-tabs{margin-top:5px;flex-shrink:0}
   .loop-gallery figure{flex:1;min-height:0}
-  .loop-gallery #operation-gif{height:100%;margin:0;object-position:center}
+  .loop-gallery #operation-gif{height:max(65px,calc(100cqh - 84px));margin:0;object-position:center}
 }
 </style>
 <main><header><small>DERM_485503 / Captured forward passes</small><h1>Inside four segmentation networks</h1><p>Follow the same dermoscopy photograph through each architecture to its predicted mask.</p></header>
