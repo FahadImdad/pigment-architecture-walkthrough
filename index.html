@@ -27,6 +27,14 @@ main:fullscreen{background:#fff;overflow:auto;max-width:none}main:fullscreen svg
 .demo-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
 .demo-tabs button{font-size:12px;padding:4px 6px}
 .readout details{font-size:13px;margin-top:8px}
+main{width:100%;max-width:none;padding:clamp(12px,1.35vw,28px)}
+header{padding-bottom:10px}
+nav,.controls{margin:10px 0}
+.walkthrough svg{height:clamp(230px,37vh,520px)}
+.walkthrough{grid-template-columns:minmax(0,1fr) clamp(250px,25vw,420px)}
+.loop-gallery figure{max-width:none}
+.loop-gallery img{height:clamp(150px,23vh,320px);object-fit:contain;object-position:left center}
+.controls input[type=checkbox]{min-width:0}
 @media(max-width:850px){.walkthrough,.step-media{grid-template-columns:1fr}}
 </style>
 <main><header><small>DERM_485503 / Captured forward passes</small><h1>Inside four segmentation networks</h1><p>Follow the same dermoscopy photograph through each architecture to its predicted mask.</p></header>
