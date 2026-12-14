@@ -344,7 +344,7 @@ photo.onload=()=>{
 photo.src=data['U-Net'][0].images[0];
 let model = Object.keys(data)[0], index = 0, timer, camera = true, frame;
 let current;
-const point = node => [85 + node.x*139, 350 + node.y*106];
+const point = node => [105 + node.x*195, 480 + node.y*185];
 const path = (a,b) => {
   const bend = Math.max(22,(b[0]-a[0])*.48);
   return 'M '+a.join(' ')+' C '+[a[0]+bend,a[1],b[0]-bend,b[1],...b].join(' ');
@@ -362,6 +362,16 @@ function view(target) {
   frame=requestAnimationFrame(tick);
 }
 function size(n) { return 46 + 10*Math.log2(n.shape[1]/16); }
+function spreadFor(node, active) {
+  return node===active && $('explode').checked ? 15 : 5;
+}
+function bounds(node, active) {
+  const [x,y]=point(node), w=size(node);
+  const depth=(node.images.length-1)*spreadFor(node,active);
+  const labelHalf=Math.max(node.title.length*3.4,w/2);
+  return [x-labelHalf-5,y-w/2-depth*.64-w*.16-5,
+    Math.max(x+labelHalf,x+w/2+depth)+5,y+w/2+35];
+}
 function showSlices(nodes, active) {
   const strip = $('tensor-detail');
   strip.replaceChildren();
@@ -388,19 +398,21 @@ function showSlices(nodes, active) {
 }
 function draw() {
   const nodes = data[model], active = nodes[index], [cx,cy] = point(active);
-  const width = point(nodes.at(-1))[0]+110;
-  const nearby = active.parents.map(parent=>point(nodes[parent])).filter(([x])=>cx-x<430);
-  const left = Math.min(cx-215,...nearby.map(([x])=>x-105));
-  const top = Math.min(cy-125,...nearby.map(([,y])=>y-90));
-  const bottom = Math.max(cy+125,...nearby.map(([,y])=>y+100));
-  view(camera ? [left,top,cx+215-left,bottom-top] : [0,40,width,660]);
+  const nearby=active.parents.map(i=>nodes[i]).filter(node=>Math.abs(cx-point(node)[0])<520);
+  const visible=(camera?[active,...nearby]:nodes).map(node=>bounds(node,active));
+  const left=Math.max(0,Math.min(...visible.map(b=>b[0]),camera?cx-220:Infinity)-18);
+  const right=Math.max(...visible.map(b=>b[2]),camera?cx+240:-Infinity)+18;
+  const top=Math.min(...visible.map(b=>b[1]),camera?cy-105:Infinity)-16;
+  const bottom=Math.max(...visible.map(b=>b[3]),camera?cy+105:-Infinity)+16;
+  view([left,top,right-left,bottom-top]);
   let markup = '<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#627f96"/></marker></defs>';
   for (const [j,node] of nodes.entries()) {
     const [x,y] = point(node);
     for(const [k,parent] of node.parents.entries()){
       const source = nodes[parent], [sx,sy]=point(source), lit=j===index;
       const branch = k>0 || node.parents.length>1;
-      const route=path([sx+size(source)/2+17,sy],[x-size(node)/2-5,y]);
+      const sourceDepth=(source.images.length-1)*spreadFor(source,active);
+      const route=path([sx+size(source)/2+sourceDepth+5,sy],[x-size(node)/2-6,y]);
       const color=branch?'#b96224':'#2676a0';
       markup += '<path d="'+route+'" fill="none" stroke="'+color+'" stroke-width="'+(lit?3:1.6)+'" opacity="'+(lit?1:.48)+'" stroke-dasharray="'+(branch?'5 4':'none')+'" marker-end="url(#arrow)"/>';
       if(lit && !matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -409,7 +421,7 @@ function draw() {
   }
   nodes.forEach((node,j)=>{
     const [x,y]=point(node), w=size(node), active=j===index;
-    const spread=active && $('explode').checked ? 15 : 5;
+    const spread=spreadFor(node,nodes[index]);
     markup += '<g data-step="'+j+'" opacity="'+(camera && !active && !node.parents.includes(index) && !data[model][index].parents.includes(j)?.58:1)+'">';
     for(let i=node.images.length-1;i>=0;i--){
       const px=x-w/2+i*spread, py=y-w/2-i*spread*.64;
